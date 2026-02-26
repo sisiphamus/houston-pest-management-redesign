@@ -1,0 +1,446 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap');
+
+  /* ── Section: About ────────────────────────────────────── */
+  .hpm-about {
+    background-color: #FAFAF5;
+    padding: 7rem 2rem;
+    font-family: 'Inter', sans-serif;
+    color: #2A2A2A;
+  }
+
+  .hpm-about__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hpm-about__anchor {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(6rem, 10vw, 9rem);
+    color: #1B3A2D;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.25rem;
+    position: relative;
+  }
+
+  .hpm-about__anchor-label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #C9A227;
+    margin-top: 0.25rem;
+  }
+
+  .hpm-about__divider {
+    width: 48px;
+    height: 2px;
+    background-color: #C9A227;
+    margin: 2rem 0;
+  }
+
+  .hpm-about__text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #3d3d3d;
+    margin-bottom: 1.5rem;
+  }
+
+  .hpm-about__credentials {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(27, 58, 45, 0.12);
+  }
+
+  .hpm-about__credential-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hpm-about__credential-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: #1B3A2D;
+  }
+
+  .hpm-about__credential-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 0.15rem;
+  }
+
+  .hpm-about__image-wrapper {
+    position: relative;
+  }
+
+  .hpm-about__image-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #C9A227;
+    z-index: 0;
+  }
+
+  .hpm-about__image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.85);
+  }
+
+  .hpm-about__quote-block {
+    grid-column: 1 / -1;
+    max-width: 860px;
+    margin: 3rem auto 0;
+    text-align: center;
+    position: relative;
+    padding: 2.5rem 3rem;
+  }
+
+  .hpm-about__quote-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 5rem;
+    color: #C9A227;
+    opacity: 0.35;
+    line-height: 1;
+    position: absolute;
+    top: -0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hpm-about__quote-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.9;
+    color: #1B3A2D;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hpm-about__quote-attribution {
+    margin-top: 1.25rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #C9A227;
+  }
+
+  .hpm-about__quote-role {
+    display: block;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
+
+  /* ── Section: Testimonials ─────────────────────────────── */
+  .hpm-testimonials {
+    background-color: #1B3A2D;
+    padding: 7rem 2rem;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hpm-testimonials::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201, 162, 39, 0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(201, 162, 39, 0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hpm-testimonials__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hpm-testimonials__header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .hpm-testimonials__label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #C9A227;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .hpm-testimonials__heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: #FAFAF5;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .hpm-testimonials__gold-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C9A227, transparent);
+    margin: 1.5rem auto 0;
+  }
+
+  .hpm-testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .hpm-testimonial-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .hpm-testimonial-card:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(201, 162, 39, 0.25);
+  }
+
+  .hpm-testimonial-card__quote-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: #C9A227;
+    opacity: 0.5;
+    position: absolute;
+    top: 1rem;
+    left: 1.75rem;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .hpm-testimonial-card__body {
+    position: relative;
+    z-index: 1;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(250, 250, 245, 0.85);
+    margin-top: 1.5rem;
+    font-style: italic;
+  }
+
+  .hpm-testimonial-card__footer {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(201, 162, 39, 0.2);
+  }
+
+  .hpm-testimonial-card__name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #FAFAF5;
+    letter-spacing: 0.03em;
+  }
+
+  .hpm-testimonial-card__location {
+    font-size: 0.72rem;
+    color: rgba(250, 250, 245, 0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  /* ── Responsive ────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hpm-about__inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .hpm-about__image {
+      height: 360px;
+    }
+
+    .hpm-about__image-wrapper {
+      order: -1;
+    }
+
+    .hpm-about__image-wrapper::before {
+      top: -8px;
+      right: -8px;
+    }
+
+    .hpm-about__quote-block {
+      padding: 2rem 1.5rem;
+    }
+
+    .hpm-testimonials__grid {
+      grid-template-columns: 1fr;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<!-- ════════════════════════════════════════════════════════
+     ABOUT SECTION
+     ════════════════════════════════════════════════════════ -->
+<section class="hpm-about" id="about">
+  <div class="hpm-about__inner">
+
+    <!-- Left Column: Story -->
+    <div>
+      <div class="hpm-about__anchor">1984</div>
+      <span class="hpm-about__anchor-label">Serving Houston Since</span>
+
+      <div class="hpm-about__divider"></div>
+
+      <p class="hpm-about__text">
+        For over four decades, Houston Pest Management has been the name Metro Houston
+        trusts for dependable, thorough pest control. Founded in 1984 by Alan Friedman,
+        we remain a proudly family-owned and operated company, built on the conviction
+        that every home and workplace deserves protection tailored to its people, not
+        just its pests.
+      </p>
+
+      <p class="hpm-about__text">
+        From our base in Cypress we serve the entire greater Houston area, combining
+        40-plus years of field knowledge with modern, responsible treatment methods.
+        Our approach begins with listening: understanding your routines, your concerns,
+        and the unique characteristics of your property before we design a single
+        treatment plan.
+      </p>
+
+      <div class="hpm-about__credentials">
+        <div class="hpm-about__credential-item">
+          <span class="hpm-about__credential-value">40+</span>
+          <span class="hpm-about__credential-label">Years of Service</span>
+        </div>
+        <div class="hpm-about__credential-item">
+          <span class="hpm-about__credential-value">Family Owned</span>
+          <span class="hpm-about__credential-label">Since Day One</span>
+        </div>
+        <div class="hpm-about__credential-item">
+          <span class="hpm-about__credential-value">TPCL 0790050</span>
+          <span class="hpm-about__credential-label">State License</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Image -->
+    <div class="hpm-about__image-wrapper">
+      <img
+        class="hpm-about__image"
+        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800"
+        alt="The Houston Pest Management team"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- Full-Width Quote -->
+    <blockquote class="hpm-about__quote-block">
+      <span class="hpm-about__quote-mark" aria-hidden="true">&ldquo;</span>
+      <p class="hpm-about__quote-text">
+        Providing Houston pest control services that meet the needs of our clients
+        must be more than just a tag line or slogan. Our priority is to ensure the
+        needs, habits, activities, and concerns of all Workplace Persons and Household
+        Occupants are considered when designing your service program.
+      </p>
+      <footer class="hpm-about__quote-attribution">
+        Alan Friedman
+        <span class="hpm-about__quote-role">President, Houston Pest Management</span>
+      </footer>
+    </blockquote>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     TESTIMONIALS SECTION
+     ════════════════════════════════════════════════════════ -->
+<section class="hpm-testimonials" id="testimonials">
+  <div class="hpm-testimonials__inner">
+
+    <!-- Header -->
+    <div class="hpm-testimonials__header">
+      <span class="hpm-testimonials__label">Trusted by Houston Families</span>
+      <h2 class="hpm-testimonials__heading">What Our Clients Say</h2>
+      <div class="hpm-testimonials__gold-line"></div>
+    </div>
+
+    <!-- Testimonial Cards -->
+    <div class="hpm-testimonials__grid">
+
+      <!-- Card 1 -->
+      <div class="hpm-testimonial-card">
+        <span class="hpm-testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="hpm-testimonial-card__body">
+          We have used Houston Pest Management for our Houston pest control needs
+          for a while now and they are exceptional.
+        </p>
+        <div class="hpm-testimonial-card__footer">
+          <div class="hpm-testimonial-card__name">Leslea Scott</div>
+          <div class="hpm-testimonial-card__location">Cypress, TX</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="hpm-testimonial-card">
+        <span class="hpm-testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="hpm-testimonial-card__body">
+          We've used Houston Pest Management as our regular Houston pest control
+          company for more than 30 years now. They are knowledgeable, professional,
+          punctual, and a pleasure to deal with.
+        </p>
+        <div class="hpm-testimonial-card__footer">
+          <div class="hpm-testimonial-card__name">Carolyn Kundiger</div>
+          <div class="hpm-testimonial-card__location">Houston, TX</div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="hpm-testimonial-card">
+        <span class="hpm-testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="hpm-testimonial-card__body">
+          Alan and his team go above and beyond. They take the time to explain
+          everything and never rush through a service call. Truly the best
+          in Houston.
+        </p>
+        <div class="hpm-testimonial-card__footer">
+          <div class="hpm-testimonial-card__name">Satisfied Client</div>
+          <div class="hpm-testimonial-card__location">Houston, TX</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

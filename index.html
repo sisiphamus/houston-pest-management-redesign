@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Houston Pest Management | Friendly. Punctual. Relentless.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B3A2D',
+            'forest-light': '#2A5A42',
+            warmwhite: '#FAFAF5',
+            amber: '#C9A227',
+            'amber-light': '#D4B445',
+            'amber-dark': '#B08E1F',
+            charcoal: '#2A2A2A',
+          },
+          fontFamily: {
+            serif: ['DM Serif Display', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-warmwhite font-sans text-charcoal">
+
+<!-- ════════════════════════════════════════════════════════
+     STYLES
+     ════════════════════════════════════════════════════════ -->
+<style>
+  /* ── Navigation ── */
+  .nav-fixed {
+    transition: background-color 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+  }
+  .nav-scrolled {
+    background-color: rgba(27, 58, 45, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 1px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ── Hero ── */
+  @keyframes kenBurns {
+    0% { transform: scale(1.0); }
+    100% { transform: scale(1.08); }
+  }
+  .hero-bg { animation: kenBurns 20s ease-out forwards; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .fade-up-1 { animation-delay: 0.2s; }
+  .fade-up-2 { animation-delay: 0.45s; }
+  .fade-up-3 { animation-delay: 0.65s; }
+  .fade-up-4 { animation-delay: 0.85s; }
+  .fade-up-5 { animation-delay: 1.05s; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide-up { opacity: 0; animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: 1.3s; }
+
+  .btn-primary {
+    position: relative; overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.35s ease;
+  }
+  .btn-primary:hover::after { opacity: 1; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201, 162, 39, 0.35); }
+
+  .btn-outline { position: relative; transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .btn-outline:hover { background-color: rgba(255, 255, 255, 0.1); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255, 255, 255, 0.1); }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 1.5px;
+    background-color: #C9A227; transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1); transform: translateX(-50%);
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  .trust-divider { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, rgba(27, 58, 45, 0.2), transparent); }
+  html { scroll-behavior: smooth; }
+  .phone-hover { transition: color 0.3s ease; }
+  .phone-hover:hover { color: #C9A227; }
+  .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .mobile-menu.open { transform: translateX(0); }
+  .hero-overlay {
+    background: linear-gradient(135deg, rgba(27, 58, 45, 0.88) 0%, rgba(27, 58, 45, 0.72) 35%, rgba(27, 58, 45, 0.55) 60%, rgba(42, 42, 42, 0.45) 100%);
+  }
+  .tagline { letter-spacing: 0.25em; }
+
+  /* ── Services ── */
+  .hpm-services { --green: #1B3A2D; --warm-white: #FAFAF5; --amber: #C9A227; --charcoal: #2A2A2A; }
+  .hpm-services-grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.25rem; height: 640px; }
+  .hpm-service-card { position: relative; overflow: hidden; border-radius: 0.5rem; cursor: pointer; transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .hpm-service-card:hover { transform: scale(1.015); }
+  .hpm-service-card:hover .hpm-card-img { transform: scale(1.06); }
+  .hpm-service-card:hover .hpm-learn-more { letter-spacing: 0.08em; }
+  .hpm-service-card--featured { grid-row: 1 / 3; }
+  .hpm-card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .hpm-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(27, 58, 45, 0.92) 0%, rgba(27, 58, 45, 0.55) 40%, rgba(27, 58, 45, 0.15) 100%); z-index: 1; }
+  .hpm-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 2.5rem; z-index: 2; color: var(--warm-white); }
+  .hpm-service-card--small .hpm-card-content { padding: 1.75rem; }
+  .hpm-card-label { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem; }
+  .hpm-card-title { font-family: 'DM Serif Display', serif; font-size: 2rem; line-height: 1.15; color: var(--warm-white); margin-bottom: 0.75rem; }
+  .hpm-service-card--small .hpm-card-title { font-size: 1.5rem; }
+  .hpm-card-desc { font-size: 0.9375rem; line-height: 1.6; color: rgba(250, 250, 245, 0.8); margin-bottom: 1.25rem; max-width: 480px; }
+  .hpm-service-card--small .hpm-card-desc { font-size: 0.875rem; margin-bottom: 1rem; }
+  .hpm-learn-more { font-family: 'Inter', sans-serif; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--amber); text-decoration: none; transition: letter-spacing 0.4s ease; display: inline-block; border-bottom: 1px solid rgba(201, 162, 39, 0.4); padding-bottom: 2px; }
+  .hpm-learn-more:hover { border-bottom-color: var(--amber); }
+
+  .hpm-pest-strip-wrapper { position: relative; overflow: hidden; margin-top: 3.5rem; padding: 1.5rem 0; border-top: 1px solid rgba(27, 58, 45, 0.1); border-bottom: 1px solid rgba(27, 58, 45, 0.1); }
+  .hpm-pest-strip-wrapper::before, .hpm-pest-strip-wrapper::after { content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none; }
+  .hpm-pest-strip-wrapper::before { left: 0; background: linear-gradient(to right, var(--warm-white), transparent); }
+  .hpm-pest-strip-wrapper::after { right: 0; background: linear-gradient(to left, var(--warm-white), transparent); }
+  .hpm-pest-strip { display: flex; gap: 1rem; animation: hpm-scroll 30s linear infinite; width: max-content; }
+  .hpm-pest-strip:hover { animation-play-state: paused; }
+  .hpm-pest-tag { flex-shrink: 0; font-family: 'Inter', sans-serif; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); padding: 0.625rem 1.5rem; border: 1px solid rgba(27, 58, 45, 0.2); border-radius: 100px; white-space: nowrap; transition: all 0.3s ease; cursor: default; }
+  .hpm-pest-tag:hover { background-color: var(--green); color: var(--warm-white); border-color: var(--green); }
+  @keyframes hpm-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .hpm-section-rule { width: 48px; height: 2px; background-color: var(--amber); margin-bottom: 1.5rem; }
+  @media (max-width: 1024px) { .hpm-services-grid { grid-template-columns: 1fr 1fr; height: 560px; } .hpm-card-title { font-size: 1.625rem; } .hpm-service-card--small .hpm-card-title { font-size: 1.25rem; } }
+  @media (max-width: 768px) { .hpm-services-grid { grid-template-columns: 1fr; grid-template-rows: 360px 280px 280px; height: auto; } .hpm-service-card--featured { grid-row: auto; } .hpm-card-content { padding: 2rem; } .hpm-service-card--small .hpm-card-content { padding: 1.5rem; } }
+
+  /* ── About ── */
+  .hpm-about { background-color: #FAFAF5; padding: 7rem 2rem; font-family: 'Inter', sans-serif; color: #2A2A2A; }
+  .hpm-about__inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hpm-about__anchor { font-family: 'DM Serif Display', serif; font-size: clamp(6rem, 10vw, 9rem); color: #1B3A2D; line-height: 1; letter-spacing: -0.04em; margin-bottom: 0.25rem; }
+  .hpm-about__anchor-label { display: block; font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A227; margin-top: 0.25rem; }
+  .hpm-about__divider { width: 48px; height: 2px; background-color: #C9A227; margin: 2rem 0; }
+  .hpm-about__text { font-size: 1.05rem; line-height: 1.85; color: #3d3d3d; margin-bottom: 1.5rem; }
+  .hpm-about__credentials { display: flex; gap: 2.5rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(27, 58, 45, 0.12); }
+  .hpm-about__credential-value { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: #1B3A2D; }
+  .hpm-about__credential-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: #888; margin-top: 0.15rem; display: block; }
+  .hpm-about__image-wrapper { position: relative; }
+  .hpm-about__image-wrapper::before { content: ''; position: absolute; top: -12px; right: -12px; width: 100%; height: 100%; border: 2px solid #C9A227; z-index: 0; }
+  .hpm-about__image { position: relative; z-index: 1; width: 100%; height: 520px; object-fit: cover; display: block; filter: saturate(0.85); }
+  .hpm-about__quote-block { grid-column: 1 / -1; max-width: 860px; margin: 3rem auto 0; text-align: center; position: relative; padding: 2.5rem 3rem; }
+  .hpm-about__quote-mark { font-family: 'DM Serif Display', serif; font-size: 5rem; color: #C9A227; opacity: 0.35; line-height: 1; position: absolute; top: -0.5rem; left: 50%; transform: translateX(-50%); }
+  .hpm-about__quote-text { font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-style: italic; line-height: 1.9; color: #1B3A2D; position: relative; z-index: 1; }
+  .hpm-about__quote-attribution { margin-top: 1.25rem; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #C9A227; }
+  .hpm-about__quote-role { display: block; font-weight: 400; letter-spacing: 0.1em; color: #888; margin-top: 0.2rem; font-size: 0.7rem; text-transform: uppercase; }
+  @media (max-width: 900px) { .hpm-about__inner { grid-template-columns: 1fr; gap: 2.5rem; } .hpm-about__image { height: 360px; } .hpm-about__image-wrapper { order: -1; } .hpm-about__image-wrapper::before { top: -8px; right: -8px; } .hpm-about__quote-block { padding: 2rem 1.5rem; } }
+
+  /* ── Testimonials ── */
+  .hpm-testimonials { background-color: #1B3A2D; padding: 7rem 2rem; font-family: 'Inter', sans-serif; position: relative; overflow: hidden; }
+  .hpm-testimonials::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 50%, rgba(201, 162, 39, 0.04) 0%, transparent 60%), radial-gradient(ellipse at 80% 50%, rgba(201, 162, 39, 0.03) 0%, transparent 60%); pointer-events: none; }
+  .hpm-testimonials__inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .hpm-testimonials__header { text-align: center; margin-bottom: 4rem; }
+  .hpm-testimonials__label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: #C9A227; margin-bottom: 1rem; display: block; }
+  .hpm-testimonials__heading { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 2.75rem); color: #FAFAF5; line-height: 1.2; margin: 0; }
+  .hpm-testimonials__gold-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, #C9A227, transparent); margin: 1.5rem auto 0; }
+  .hpm-testimonials__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .hpm-testimonial-card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); padding: 2.5rem 2rem 2rem; position: relative; transition: background 0.3s ease, border-color 0.3s ease; }
+  .hpm-testimonial-card:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(201, 162, 39, 0.25); }
+  .hpm-testimonial-card__quote-mark { font-family: 'DM Serif Display', serif; font-size: 4.5rem; line-height: 1; color: #C9A227; opacity: 0.5; position: absolute; top: 1rem; left: 1.75rem; user-select: none; pointer-events: none; }
+  .hpm-testimonial-card__body { position: relative; z-index: 1; font-size: 0.95rem; line-height: 1.8; color: rgba(250, 250, 245, 0.85); margin-top: 1.5rem; font-style: italic; }
+  .hpm-testimonial-card__footer { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(201, 162, 39, 0.2); }
+  .hpm-testimonial-card__name { font-weight: 600; font-size: 0.85rem; color: #FAFAF5; letter-spacing: 0.03em; }
+  .hpm-testimonial-card__location { font-size: 0.72rem; color: rgba(250, 250, 245, 0.45); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem; }
+  @media (max-width: 900px) { .hpm-testimonials__grid { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; } }
+
+  /* ── Contact ── */
+  #contact { background-color: #FAFAF5; font-family: 'Inter', sans-serif; color: #2A2A2A; }
+  #contact h2 { font-family: 'DM Serif Display', serif; color: #1B3A2D; }
+  #contact .contact-subheading { color: #5a5a5a; font-weight: 400; letter-spacing: 0.01em; }
+  #contact input, #contact select, #contact textarea { font-family: 'Inter', sans-serif; background-color: #FAFAF5; border: 1px solid #d4d4c8; border-radius: 4px; padding: 14px 16px; font-size: 0.95rem; color: #2A2A2A; width: 100%; transition: border-color 0.25s ease, box-shadow 0.25s ease; outline: none; }
+  #contact input:focus, #contact select:focus, #contact textarea:focus { border-color: #1B3A2D; box-shadow: 0 0 0 3px rgba(27, 58, 45, 0.08); }
+  #contact input::placeholder, #contact textarea::placeholder { color: #9a9a90; font-weight: 300; }
+  #contact select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232A2A2A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; cursor: pointer; }
+  #contact label { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #1B3A2D; margin-bottom: 6px; display: block; }
+  #contact .submit-btn { background-color: #C9A227; color: #1B3A2D; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.04em; padding: 16px 40px; border: none; border-radius: 4px; cursor: pointer; transition: background-color 0.3s ease, transform 0.15s ease; width: 100%; }
+  #contact .submit-btn:hover { background-color: #b8921f; transform: translateY(-1px); }
+  #contact .info-card { background-color: #1B3A2D; color: #FAFAF5; border-radius: 8px; padding: 48px 40px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  #contact .info-card h3 { font-family: 'DM Serif Display', serif; color: #FAFAF5; }
+  #contact .info-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #C9A227; margin-bottom: 6px; }
+  #contact .info-value { font-size: 0.95rem; line-height: 1.6; color: rgba(250, 250, 245, 0.85); font-weight: 300; }
+  #contact .info-value a { color: #FAFAF5; text-decoration: none; transition: color 0.2s ease; }
+  #contact .info-value a:hover { color: #C9A227; }
+  #contact .info-divider { width: 100%; height: 1px; background-color: rgba(250, 250, 245, 0.1); margin: 20px 0; }
+  #contact .map-placeholder { background-color: rgba(250, 250, 245, 0.06); border: 1px solid rgba(250, 250, 245, 0.08); border-radius: 6px; padding: 32px 24px; text-align: center; margin-top: 8px; }
+  #contact .map-placeholder .map-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #C9A227; margin-bottom: 10px; }
+  #contact .map-placeholder .map-address { font-size: 0.85rem; line-height: 1.5; color: rgba(250, 250, 245, 0.5); font-weight: 300; }
+  @media (max-width: 768px) { #contact .info-card { padding: 36px 28px; } }
+
+  /* ── Footer ── */
+  .site-footer { background-color: #1B3A2D; color: #FAFAF5; font-family: 'Inter', sans-serif; }
+  .site-footer h4 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: #FAFAF5; margin-bottom: 24px; }
+  .site-footer .footer-text { font-size: 0.9rem; line-height: 1.7; color: rgba(250, 250, 245, 0.6); font-weight: 300; }
+  .site-footer a { color: rgba(250, 250, 245, 0.6); text-decoration: none; font-size: 0.9rem; font-weight: 300; transition: color 0.2s ease; display: block; padding: 4px 0; }
+  .site-footer a:hover { color: #C9A227; }
+  .site-footer .footer-divider { border: none; border-top: 1px solid rgba(250, 250, 245, 0.08); }
+  .site-footer .footer-bottom { font-size: 0.8rem; color: rgba(250, 250, 245, 0.35); font-weight: 300; letter-spacing: 0.01em; }
+  .site-footer .footer-brand { font-family: 'DM Serif Display', serif; font-size: 1.35rem; color: #FAFAF5; margin-bottom: 16px; line-height: 1.3; }
+  .site-footer .footer-license { font-size: 0.75rem; letter-spacing: 0.08em; color: rgba(250, 250, 245, 0.3); text-transform: uppercase; font-weight: 400; }
+</style>
+
+
+<!-- ════════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════════ -->
+<nav id="mainNav" class="nav-fixed fixed top-0 left-0 right-0 z-50 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto flex items-center justify-between h-20 lg:h-24">
+    <a href="#" class="flex-shrink-0 group">
+      <span class="font-serif text-warmwhite text-xl lg:text-2xl tracking-wide transition-colors duration-300 group-hover:text-amber">Houston Pest Management</span>
+    </a>
+    <div class="hidden lg:flex items-center gap-10">
+      <a href="#services" class="nav-link font-sans text-sm font-medium text-warmwhite/80 hover:text-warmwhite tracking-widest uppercase">Services</a>
+      <a href="#about" class="nav-link font-sans text-sm font-medium text-warmwhite/80 hover:text-warmwhite tracking-widest uppercase">About</a>
+      <a href="#testimonials" class="nav-link font-sans text-sm font-medium text-warmwhite/80 hover:text-warmwhite tracking-widest uppercase">Testimonials</a>
+      <a href="#contact" class="nav-link font-sans text-sm font-medium text-warmwhite/80 hover:text-warmwhite tracking-widest uppercase">Contact</a>
+    </div>
+    <a href="tel:12813763901" class="hidden lg:flex items-center gap-3 phone-hover text-warmwhite font-sans text-sm font-semibold tracking-wide">
+      <span class="w-2 h-2 rounded-full bg-amber inline-block"></span>
+      1-281-376-3901
+    </a>
+    <button id="mobileToggle" class="lg:hidden flex flex-col gap-1.5 p-2 group" aria-label="Open menu">
+      <span class="block w-6 h-0.5 bg-warmwhite transition-all duration-300 group-hover:bg-amber"></span>
+      <span class="block w-4 h-0.5 bg-warmwhite transition-all duration-300 group-hover:bg-amber group-hover:w-6"></span>
+      <span class="block w-6 h-0.5 bg-warmwhite transition-all duration-300 group-hover:bg-amber"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-forest flex flex-col justify-center items-center lg:hidden">
+  <button id="mobileClose" class="absolute top-6 right-6 p-2 text-warmwhite" aria-label="Close menu">
+    <span class="block w-6 h-0.5 bg-warmwhite rotate-45 translate-y-0.5"></span>
+    <span class="block w-6 h-0.5 bg-warmwhite -rotate-45 -translate-y-0"></span>
+  </button>
+  <div class="flex flex-col items-center gap-8">
+    <a href="#services" class="mobile-link font-serif text-warmwhite text-3xl hover:text-amber transition-colors duration-300">Services</a>
+    <a href="#about" class="mobile-link font-serif text-warmwhite text-3xl hover:text-amber transition-colors duration-300">About</a>
+    <a href="#testimonials" class="mobile-link font-serif text-warmwhite text-3xl hover:text-amber transition-colors duration-300">Testimonials</a>
+    <a href="#contact" class="mobile-link font-serif text-warmwhite text-3xl hover:text-amber transition-colors duration-300">Contact</a>
+    <div class="mt-6 pt-6 border-t border-warmwhite/20">
+      <a href="tel:12813763901" class="font-sans text-amber text-xl font-semibold tracking-wide">1-281-376-3901</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     HERO SECTION
+     ════════════════════════════════════════════════════════ -->
+<section id="hero" class="relative w-full h-screen min-h-[700px] max-h-[1200px] overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.pexels.com/photos/4099092/pexels-photo-4099092.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Professional pest control technician spraying treatment in home" class="hero-bg w-full h-full object-cover" />
+  </div>
+  <div class="hero-overlay absolute inset-0"></div>
+  <div class="relative z-10 h-full flex flex-col justify-center px-6 lg:px-12 pt-24">
+    <div class="max-w-7xl mx-auto w-full">
+      <p class="fade-up fade-up-1 tagline font-sans text-xs sm:text-sm font-semibold text-amber uppercase mb-6 lg:mb-8">
+        Friendly. Punctual. Relentless.
+      </p>
+      <h1 class="fade-up fade-up-2 font-serif text-warmwhite text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] leading-[1.05] max-w-4xl">
+        Houston Pest<br/>Management
+      </h1>
+      <p class="fade-up fade-up-3 font-sans text-warmwhite/70 text-base sm:text-lg lg:text-xl font-light mt-6 lg:mt-8 max-w-xl leading-relaxed">
+        Protecting Houston homes and businesses since 1984
+      </p>
+      <div class="fade-up fade-up-4 flex flex-col sm:flex-row gap-4 sm:gap-5 mt-10 lg:mt-12">
+        <a href="#contact" class="btn-primary inline-flex items-center justify-center px-8 py-4 sm:px-10 sm:py-5 bg-amber text-forest font-sans text-sm font-bold uppercase tracking-widest rounded-sm">
+          Schedule Inspection
+        </a>
+        <a href="tel:12813763901" class="btn-outline inline-flex items-center justify-center px-8 py-4 sm:px-10 sm:py-5 border-2 border-warmwhite/40 text-warmwhite font-sans text-sm font-bold uppercase tracking-widest rounded-sm hover:border-warmwhite/70">
+          Call Now
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="fade-up fade-up-5 absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+    <span class="font-sans text-warmwhite/40 text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-warmwhite/40 to-transparent"></div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     TRUST STRIP
+     ════════════════════════════════════════════════════════ -->
+<section class="slide-up relative z-20 bg-warmwhite border-b border-charcoal/5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-8 lg:py-10">
+    <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-0">
+      <div class="flex-1 flex flex-col items-center text-center px-6 lg:px-10">
+        <span class="font-serif text-forest text-2xl lg:text-3xl">40+</span>
+        <span class="font-sans text-charcoal/60 text-xs uppercase tracking-widest mt-1.5 font-medium">Years Experience</span>
+      </div>
+      <div class="trust-divider hidden md:block"></div>
+      <div class="flex-1 flex flex-col items-center text-center px-6 lg:px-10">
+        <span class="font-serif text-forest text-2xl lg:text-3xl italic">Family</span>
+        <span class="font-sans text-charcoal/60 text-xs uppercase tracking-widest mt-1.5 font-medium">Owned & Operated</span>
+      </div>
+      <div class="trust-divider hidden md:block"></div>
+      <div class="flex-1 flex flex-col items-center text-center px-6 lg:px-10">
+        <span class="font-serif text-forest text-2xl lg:text-3xl">Licensed</span>
+        <span class="font-sans text-charcoal/60 text-xs uppercase tracking-widest mt-1.5 font-medium">& Insured</span>
+      </div>
+      <div class="trust-divider hidden md:block"></div>
+      <div class="flex-1 flex flex-col items-center text-center px-6 lg:px-10">
+        <span class="font-serif text-forest text-2xl lg:text-3xl">Same-Day</span>
+        <span class="font-sans text-charcoal/60 text-xs uppercase tracking-widest mt-1.5 font-medium">Service Available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     SERVICES
+     ════════════════════════════════════════════════════════ -->
+<section class="hpm-services" id="services">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+    <div class="max-w-2xl mb-16">
+      <div class="hpm-section-rule"></div>
+      <h2 class="text-4xl lg:text-5xl tracking-tight mb-6" style="font-family: 'DM Serif Display', serif; color: #1B3A2D;">Our Services</h2>
+      <p class="text-base lg:text-lg leading-relaxed" style="color: #2A2A2A; opacity: 0.75;">
+        For over four decades, we have protected Houston homes and businesses from the pests that thrive in our subtropical climate. Every treatment plan is tailored to your property, your concerns, and the specific pressures of the Gulf Coast environment.
+      </p>
+    </div>
+    <div class="hpm-services-grid">
+      <div class="hpm-service-card hpm-service-card--featured">
+        <img src="https://images.pexels.com/photos/4176549/pexels-photo-4176549.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pest control technician sanitizing home interior" class="hpm-card-img" loading="lazy" />
+        <div class="hpm-card-overlay"></div>
+        <div class="hpm-card-content">
+          <span class="hpm-card-label">Homes & Families</span>
+          <h3 class="hpm-card-title">Residential Pest Control</h3>
+          <p class="hpm-card-desc">Comprehensive protection for your home and family. We address roaches, spiders, ants, silverfish, earwigs, millipedes, and every common household invader with treatments designed for lasting results.</p>
+          <a href="#contact" class="hpm-learn-more">Learn More</a>
+        </div>
+      </div>
+      <div class="hpm-service-card hpm-service-card--small">
+        <img src="https://images.pexels.com/photos/32055757/pexels-photo-32055757/free-photo-of-professional-fumigation-in-warehouse-setting.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Professional fumigation in commercial warehouse" class="hpm-card-img" loading="lazy" />
+        <div class="hpm-card-overlay"></div>
+        <div class="hpm-card-content">
+          <span class="hpm-card-label">Business & Property</span>
+          <h3 class="hpm-card-title">Commercial Services</h3>
+          <p class="hpm-card-desc">Discreet, code-compliant pest management for offices, restaurants, warehouses, and fleet vehicles.</p>
+          <a href="#contact" class="hpm-learn-more">Learn More</a>
+        </div>
+      </div>
+      <div class="hpm-service-card hpm-service-card--small">
+        <img src="https://images.pexels.com/photos/35303785/pexels-photo-35303785/free-photo-of-pest-control-worker-in-protective-suit-fumigating.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pest control worker in protective suit spraying pesticide outdoors" class="hpm-card-img" loading="lazy" />
+        <div class="hpm-card-overlay"></div>
+        <div class="hpm-card-content">
+          <span class="hpm-card-label">Targeted Solutions</span>
+          <h3 class="hpm-card-title">Specialty Services</h3>
+          <p class="hpm-card-desc">Expert treatment for termites, mosquitoes, rodents, fire ants, and carpenter bees.</p>
+          <a href="#contact" class="hpm-learn-more">Learn More</a>
+        </div>
+      </div>
+    </div>
+    <div class="hpm-pest-strip-wrapper">
+      <div class="hpm-pest-strip">
+        <span class="hpm-pest-tag">Mosquitoes</span><span class="hpm-pest-tag">Termites</span><span class="hpm-pest-tag">Roaches</span><span class="hpm-pest-tag">Spiders</span><span class="hpm-pest-tag">Ants</span><span class="hpm-pest-tag">Rodents</span><span class="hpm-pest-tag">Fire Ants</span><span class="hpm-pest-tag">Silverfish</span><span class="hpm-pest-tag">Carpenter Bees</span><span class="hpm-pest-tag">Flea & Ticks</span>
+        <span class="hpm-pest-tag">Mosquitoes</span><span class="hpm-pest-tag">Termites</span><span class="hpm-pest-tag">Roaches</span><span class="hpm-pest-tag">Spiders</span><span class="hpm-pest-tag">Ants</span><span class="hpm-pest-tag">Rodents</span><span class="hpm-pest-tag">Fire Ants</span><span class="hpm-pest-tag">Silverfish</span><span class="hpm-pest-tag">Carpenter Bees</span><span class="hpm-pest-tag">Flea & Ticks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     ABOUT
+     ════════════════════════════════════════════════════════ -->
+<section class="hpm-about" id="about">
+  <div class="hpm-about__inner">
+    <div>
+      <div class="hpm-about__anchor">1984</div>
+      <span class="hpm-about__anchor-label">Serving Houston Since</span>
+      <div class="hpm-about__divider"></div>
+      <p class="hpm-about__text">For over four decades, Houston Pest Management has been the name Metro Houston trusts for dependable, thorough pest control. Founded in 1984 by Alan Friedman, we remain a proudly family-owned and operated company, built on the conviction that every home and workplace deserves protection tailored to its people, not just its pests.</p>
+      <p class="hpm-about__text">From our base in Cypress we serve the entire greater Houston area, combining 40-plus years of field knowledge with modern, responsible treatment methods. Our approach begins with listening: understanding your routines, your concerns, and the unique characteristics of your property before we design a single treatment plan.</p>
+      <div class="hpm-about__credentials">
+        <div><span class="hpm-about__credential-value">40+</span><span class="hpm-about__credential-label">Years of Service</span></div>
+        <div><span class="hpm-about__credential-value">Family Owned</span><span class="hpm-about__credential-label">Since Day One</span></div>
+        <div><span class="hpm-about__credential-value">TPCL 0790050</span><span class="hpm-about__credential-label">State License</span></div>
+      </div>
+    </div>
+    <div class="hpm-about__image-wrapper">
+      <img class="hpm-about__image" src="https://images.pexels.com/photos/16851694/pexels-photo-16851694/free-photo-of-man-in-helmet-spraying-tires.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Houston Pest Management technician at work" loading="lazy" />
+    </div>
+    <blockquote class="hpm-about__quote-block">
+      <span class="hpm-about__quote-mark" aria-hidden="true">&ldquo;</span>
+      <p class="hpm-about__quote-text">Providing Houston pest control services that meet the needs of our clients must be more than just a tag line or slogan. Our priority is to ensure the needs, habits, activities, and concerns of all Workplace Persons and Household Occupants are considered when designing your service program.</p>
+      <footer class="hpm-about__quote-attribution">Alan Friedman<span class="hpm-about__quote-role">President, Houston Pest Management</span></footer>
+    </blockquote>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     TESTIMONIALS
+     ════════════════════════════════════════════════════════ -->
+<section class="hpm-testimonials" id="testimonials">
+  <div class="hpm-testimonials__inner">
+    <div class="hpm-testimonials__header">
+      <span class="hpm-testimonials__label">Trusted by Houston Families</span>
+      <h2 class="hpm-testimonials__heading">What Our Clients Say</h2>
+      <div class="hpm-testimonials__gold-line"></div>
+    </div>
+    <div class="hpm-testimonials__grid">
+      <div class="hpm-testimonial-card">
+        <span class="hpm-testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="hpm-testimonial-card__body">We have used Houston Pest Management for our Houston pest control needs for a while now and they are exceptional.</p>
+        <div class="hpm-testimonial-card__footer"><div class="hpm-testimonial-card__name">Leslea Scott</div><div class="hpm-testimonial-card__location">Cypress, TX</div></div>
+      </div>
+      <div class="hpm-testimonial-card">
+        <span class="hpm-testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="hpm-testimonial-card__body">We've used Houston Pest Management as our regular Houston pest control company for more than 30 years now. They are knowledgeable, professional, punctual, and a pleasure to deal with.</p>
+        <div class="hpm-testimonial-card__footer"><div class="hpm-testimonial-card__name">Carolyn Kundiger</div><div class="hpm-testimonial-card__location">Houston, TX</div></div>
+      </div>
+      <div class="hpm-testimonial-card">
+        <span class="hpm-testimonial-card__quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="hpm-testimonial-card__body">Alan and his team go above and beyond. They take the time to explain everything and never rush through a service call. Truly the best in Houston.</p>
+        <div class="hpm-testimonial-card__footer"><div class="hpm-testimonial-card__name">Satisfied Client</div><div class="hpm-testimonial-card__location">Houston, TX</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     CONTACT
+     ════════════════════════════════════════════════════════ -->
+<section id="contact" class="py-24 px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl mb-4">Get in Touch</h2>
+      <p class="contact-subheading text-lg max-w-md mx-auto">Schedule your inspection today. We respond within 2 hours.</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+      <div class="flex flex-col">
+        <form class="flex flex-col gap-5 flex-1" onsubmit="return false;">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div><label for="contact-name">Name</label><input type="text" id="contact-name" placeholder="Your full name" required></div>
+            <div><label for="contact-email">Email</label><input type="email" id="contact-email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div><label for="contact-phone">Phone</label><input type="tel" id="contact-phone" placeholder="(281) 000-0000"></div>
+            <div><label for="contact-service">Service Type</label>
+              <select id="contact-service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option value="residential">Residential</option>
+                <option value="commercial">Commercial</option>
+                <option value="mosquito">Mosquito</option>
+                <option value="termite">Termite</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="contact-message">Message</label><textarea id="contact-message" rows="5" placeholder="Tell us about your pest concern or preferred inspection time..."></textarea></div>
+          <div class="mt-2"><button type="submit" class="submit-btn">Request Inspection</button></div>
+        </form>
+      </div>
+      <div class="flex flex-col">
+        <div class="info-card">
+          <div>
+            <h3 class="text-2xl mb-8">Houston Pest Management</h3>
+            <div class="mb-6"><div class="info-label">Office</div><div class="info-value">12207 Heatherwick Dr<br>Cypress, TX 77429</div></div>
+            <div class="info-divider"></div>
+            <div class="my-6"><div class="info-label">Phone</div><div class="info-value"><a href="tel:12813763901">1-281-376-3901</a><br><a href="tel:18882847476">1-888-BUGSHPM</a></div></div>
+            <div class="info-divider"></div>
+            <div class="my-6"><div class="info-label">Service Hours</div><div class="info-value">Mon &ndash; Fri &nbsp; 7:00 AM &ndash; 6:00 PM<br>Sat &nbsp; 8:00 AM &ndash; 2:00 PM</div></div>
+          </div>
+          <div class="map-placeholder"><div class="map-label">Location</div><div class="map-address">12207 Heatherwick Dr<br>Cypress, TX 77429</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 pt-20 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+      <div>
+        <div class="footer-brand">Houston Pest<br>Management</div>
+        <p class="footer-text mb-4">12207 Heatherwick Dr<br>Cypress, TX 77429</p>
+        <p class="footer-text mb-6">Serving the Greater Houston area since 1984.</p>
+        <span class="footer-license">TPCL 0790050</span>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <nav class="flex flex-col gap-1">
+          <a href="#hero">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Service Areas</h4>
+        <nav class="grid grid-cols-2 gap-x-6 gap-y-1">
+          <a href="#">Houston</a><a href="#">Cypress</a><a href="#">Katy</a><a href="#">Spring</a><a href="#">Sugar Land</a><a href="#">The Woodlands</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <hr class="footer-divider">
+    <div class="footer-bottom flex flex-col sm:flex-row justify-between items-center py-8 gap-2">
+      <span>2024 Houston Pest Management. All rights reserved.</span>
+      <span>TPCL 0790050</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════════════════
+     SCRIPTS
+     ════════════════════════════════════════════════════════ -->
+<script>
+  // Navigation scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) { nav.classList.add('nav-scrolled'); }
+    else { nav.classList.remove('nav-scrolled'); }
+  }, { passive: true });
+
+  // Mobile menu
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  mobileToggle.addEventListener('click', () => { mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+  mobileClose.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+  mobileLinks.forEach(link => { link.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; }); });
+</script>
+
+</body>
+</html>
