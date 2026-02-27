@@ -1,29 +1,9 @@
-# Houston Pest Management Redesign
+# Houston Pest Management
 
-A ground-up redesign of a real local business website for Houston Pest Management, a family-owned pest control company founded in 1984 by Alan Friedman in Cypress, TX.
+A redesign for a real family business: Houston Pest Management, founded in 1984 by Alan Friedman in Cypress, Texas. Real company, real customers, real phone number on the page. This wasn't a concept exercise.
 
-This wasn't a template drop-in. I studied the business, talked to real customers, and designed something that actually reflects 40 years of earned trust. The original site didn't do the company justice. This one does.
+The color choices were deliberate. Forest green signals trust and nature -- you want your pest control company to feel like it understands ecosystems, not like it's carpet-bombing your yard. Amber adds warmth, because this is a family operation, not a franchise. DM Serif Display carries authority without feeling corporate.
 
-## What's Here
+The full-screen hero uses a Ken Burns animation -- slow, confident movement that says "established." Below it, a trust strip: "Friendly. Punctual. Relentless." The services grid includes a scrolling marquee of pest types (the kind of detail that makes a visitor feel like the company has seen their specific problem before). There are real founder quotes, real client testimonials, and a glassmorphic navbar that gains opacity as you scroll down.
 
-A single-page responsive website with:
-
-- **Full-screen hero** with Ken Burns animation and the company's real tagline: "Friendly. Punctual. Relentless."
-- **Trust strip** showing 40+ years of operation, family ownership, licensing, and same-day service availability
-- **Services grid** covering residential, commercial, and specialty pest control with a scrolling pest-type marquee
-- **About section** featuring founder Alan Friedman's own words and company credentials
-- **Real testimonials** from actual clients (Leslea Scott, Carolyn Kundiger)
-- **Contact section** with their real phone number and a working inquiry form
-- **Glassmorphic scrolling navbar** that transitions from transparent to frosted on scroll
-
-## Design Choices
-
-Forest green and amber on warm white. These aren't random brand colors. Green signals trust and nature (relevant for pest control), and the amber adds warmth for a family business. DM Serif Display headlines give authority without feeling corporate. Staggered fade-up animations make the page feel alive without being distracting.
-
-## Tech
-
-Single HTML file, Tailwind CSS (CDN), Google Fonts, vanilla JavaScript for scroll effects and mobile menu. No framework, no build step. Open `index.html` and it works.
-
-## Screenshots
-
-The repo includes full-page screenshots and section previews showing the final design at various breakpoints.
+The `index.html` is the whole site. Tailwind CSS via CDN, vanilla JavaScript. Built for a business that's been protecting Houston homes for four decades and deserved a web presence that shows it.
